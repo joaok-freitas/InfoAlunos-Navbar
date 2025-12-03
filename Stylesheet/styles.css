@@ -1,0 +1,785 @@
+:root {
+	 color-scheme: light;
+	--cor-primaria: #1E90FF;
+	--cor-secundaria: #A9A9A9;
+	--cor-sucesso: #28A745;
+	--cor-perigo: #FF4C4C;
+	--cor-aviso: #FFB300;
+	--cor-informacao: #00B8D9;
+	--cor-claro: #F5F5F5;
+	--cor-escuro: #212121;
+	--cor-branco: #FFFFFF;
+	--cor-preto: #000000;
+}
+:root:has(#darkmode-toggle:checked) {
+	 color-scheme: dark;
+	--cor-primaria: #1E90FF;
+	--cor-secundaria: #B0B0B0;
+	--cor-sucesso: #28A745;
+	--cor-perigo: #FF4C4C;
+	--cor-aviso: #FFD54F;
+	--cor-informacao: #00B8D9;
+	--cor-claro: #343a40;
+	--cor-escuro: #000000;
+	--cor-branco: #FFFFFF;
+	--cor-preto: #000000;
+}
+
+.separation {
+	border-style: solid;
+	border-width: 2px;
+	border-color: var(--cor-escuro);
+	border-radius: 30px;
+	padding: 30px;
+}
+
+body {
+	margin: 0;
+	background-color: var(--cor-claro);
+	font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/* cores styles */
+.cores-div .div {
+	display: inline-block;
+	text-align: center;
+	width: 150px;
+	height: 50px;
+	margin: 5px;
+	border: 1px solid #000;
+}
+.cor-primaria {
+	background-color: var(--cor-primaria);
+}
+.cor-secundaria {
+	background-color: var(--cor-secundaria);
+}
+.cor-sucesso {
+	background-color: var(--cor-sucesso);
+}
+.cor-perigo {
+	background-color: var(--cor-perigo);
+}
+.cor-aviso {
+	background-color: var(--cor-aviso);
+}
+.cor-informacao {
+	background-color: var(--cor-informacao);
+}
+.cor-claro {
+	background-color: var(--cor-claro);
+	color: var(--cor-escuro);
+}
+.cor-escuro {
+	background-color: var(--cor-escuro);
+	color: var(--cor-claro);
+}
+.cor-branco {
+	background-color: var(--cor-branco);
+	color: var(--cor-escuro);
+}
+.cor-preto {
+	background-color: var(--cor-preto);
+	color: var(--cor-branco);
+}
+
+/* tipography styles */
+
+h1, h2, h3, h4, h5, h6, p {
+	color: light-dark(var(--cor-preto), var(--cor-branco));
+}
+
+a {
+	color: var(--cor-informacao);
+}
+
+/* Accordion styles */
+.accordion summary {
+	font-size: 20px;
+	font-weight: bold;
+	margin: 15px;
+	cursor: pointer;
+	background-color: var(--cor-informacao);
+	margin: 0;
+	padding: 10px;
+}
+
+.accordion details[open] > summary {
+	border-bottom: 2px solid var(--cor-escuro);
+}
+
+.accordion summary::marker {
+	color: var(--cor-escuro);
+	font-size: 25px;
+}
+
+.accordion details {
+	list-style-position: right;
+	border: 2px solid var(--cor-escuro);
+	border-top: none;
+}
+
+.accordion details.top {
+	border-top: 2px solid var(--cor-escuro);
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+}
+.accordion details.bottom {
+	border-bottom-left-radius: 10px;
+	border-bottom-right-radius: 10px;
+}
+
+.accordion details > p {
+	margin: 10px;
+}
+
+/* alert styles */
+.alert {
+	padding: 12px 20px;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	margin-bottom: 16px;
+}
+
+.alert svg{
+	vertical-align: middle;
+	margin-right: 8px;
+	width: 20px;
+	height: 20px;
+}
+
+.alert-primary {
+	background-color: var(--cor-primaria);
+	color: var(--cor-escuro);
+	fill: var(--cor-escuro);
+}
+
+.alert-success {
+	background-color: var(--cor-sucesso);
+	color: var(--cor-escuro);
+	fill: var(--cor-escuro);
+}
+
+.alert-warning {
+	background-color: var(--cor-aviso);
+	color: var(--cor-escuro);
+	fill: var(--cor-escuro);
+}
+
+.alert-danger {
+	background-color: var(--cor-perigo);
+	color: var(--cor-escuro);
+	fill: var(--cor-escuro);
+}
+
+/* Badge styles */
+
+.anchor-button {
+	position: relative;
+}
+.anchor-badge {
+	position: absolute;
+	top: 0;
+	left: 100%;
+	translate: -50% -50%;
+	background-color: var(--cor-perigo);
+	color: var(--cor-claro);
+	padding: 5px 10px;
+	border-radius: 15px;
+	font-size: x-small;
+}
+
+.visually-hidden {
+	display: none;
+}
+
+.anchor-badge:hover .visually-hidden {
+	display: block;
+}
+
+/* breadcrumb styles */
+.breadcrumb a {
+	color: var(--cor-informacao);
+	text-decoration: none;
+	position: relative;
+}
+
+.breadcrumb a::after {
+	content: ">";
+	color: var(--cor-escuro);
+	margin-left: 0.5em;
+	text-decoration: none;
+}
+
+.breadcrumb span {
+	color: var(--cor-escuro);
+	margin-left: 0.5em;
+}
+
+/* button styles */
+.btn, .btn-primary {
+	background-color: var(--cor-primaria);
+	color: var(--cor-escuro);
+	padding: 10px 20px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	cursor: pointer;
+	font-size: large;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn:hover {
+	filter: brightness(70%);
+}
+
+.btn-secondary {
+	background-color: var(--cor-secundaria);
+}
+
+.btn-success {
+	background-color: var(--cor-sucesso);
+}
+.btn-danger {
+	background-color: var(--cor-perigo);
+}
+.btn-warning {
+	background-color: var(--cor-aviso);
+}
+.btn-information {
+	background-color: var(--cor-informacao);
+}
+.btn-light {
+	background-color: var(--cor-claro);
+	color: var(--cor-escuro);
+}
+.btn-dark {
+	background-color: var(--cor-escuro);
+	color: var(--cor-claro);
+}
+
+.btn:disabled {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-preto);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* card styles */
+.card {
+	border-radius: 15px;
+	padding: 30px;
+	margin: 10px 0;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+	text-align: justify;
+	background-color: var(--cor-claro);
+}
+
+.card img {
+	border-radius: 50%;
+	width: 50px;
+	height: 50px;
+}
+
+.personcard {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin-bottom: 20px;
+}
+
+.personcard-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0px;
+}
+.personcard-text h6 {
+	margin: 0;
+}
+
+/* not working */
+/* Dropdown Styles */
+ul[popover] {
+	margin: 0;
+}
+#anchor {
+	anchor-name: --toggle;
+}
+#target {
+	position: absolute;
+	position-anchor: --toggle;
+	position-area: bottom;
+	position-try-fallbacks: top;
+	width: anchor-size(width);
+}
+
+/* Forms styles */
+.form-control, .form-select {
+	padding: 10px;
+	border: 2px solid var(--cor-escuro);
+	background-color: var(--cor-claro);
+	outline: none;
+	border-radius: 5px;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 10px 0;
+	transition: border-color .2s ease;
+}
+
+.form-control::placeholder {
+	color: light-dark(var(--cor-escuro), var(--cor-secundaria));
+	font-weight: bolder;
+	opacity: 0.6;
+}
+
+.form-control:focus, .form-select:focus {
+	border-color: var(--cor-informacao);
+}
+
+.form-select:open {
+	border-color: var(--cor-informacao);
+}
+
+.form-select {
+	outline: none;
+}
+
+.form-select option {
+	padding: 10px;
+	background-color: var(--cor-claro);
+}
+
+.form-control:invalid:not(:placeholder-shown) {
+	border-color: var(--cor-perigo);
+}
+
+.form-control:valid:not(:placeholder-shown) {
+	border-color: var(--cor-sucesso);
+}
+
+.form-label {
+	color: light-dark(var(--cor-preto), var(--cor-branco));
+}
+
+/* Lists styles */
+
+
+/* Modal styles */
+.box {
+	padding: 0px;
+	min-width: 30vw;
+	border: 5px transparent;
+	border-radius: 5px;
+	background-color: var(--cor-claro);
+}
+
+.box::backdrop {
+	background-color: rgba(0, 0, 0, 0.8);
+}
+
+.box .buttons {
+	display: flex;
+	justify-content: end;
+	gap: 10px;
+	margin: 10px;
+}
+
+.box .title h2 {
+	margin: 10px;
+}
+
+.box p {
+	padding: 20px;
+	border-bottom: 1px solid var(--cor-escuro);
+	border-top: 1px solid var(--cor-escuro);
+}
+
+.box .title {
+	position: relative;
+}
+
+.exit-btn {
+	position: absolute;
+	top: 5px;
+	right: 10px;
+	background-color: transparent;
+	border: none;
+	color: var(--cor-escuro);
+	cursor: pointer;
+}
+
+/* Navbar styles */
+
+.navbar {
+	/* overflow: hidden; */
+	background-color: light-dark(var(--cor-secundaria), var(--cor-claro));
+	min-width: 200px;
+	max-width: 200px;
+	/* border-right: black 2px solid; */
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Navigation links  - ESTILO DOS LINKS*/
+.navbar a {
+	font-size: 13px;
+	text-align: center;
+	padding: 10px 12px;
+	text-decoration: none;
+}
+
+/* Subnav button   - ESTILO DOS BOTOES SEM LINK*/
+.subnav .subnavbtn {
+	font-size: 13px;
+	border: none;
+	outline: none;
+	color: light-dark(var(--cor-escuro), var(--cor-secundaria));
+	padding: 10px 12px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+	list-style: none;
+	display: flex;
+}
+
+/* Add a background color to navigation links on hover */
+.navbar a:hover, .subnav:hover .subnavbtn {
+	background-color: var(--cor-primaria);
+	transition: background-color .3s ease;
+	cursor: pointer;
+}
+
+/* Style the subnav links */
+.subnav-content a {
+	padding: 8px;
+	padding-left: 25px; /* ESPAÇAMENTO DOS SUBLINKS*/
+	display: flex;
+	flex-direction: column;
+	text-align: left;
+	color: light-dark(var(--cor-escuro), var(--cor-secundaria));
+	text-decoration: none;
+	font-size: 10px;
+}
+
+/* MARGEM DOS LINKS DIRETOS DA NAVBAR */
+.nav-direct-link a {
+	margin: 0px;
+	padding: 10px 12px;
+	font-size: 13px;
+}
+
+.navbar-dropdown-icon {
+    position: relative;
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: auto;
+}
+
+.navbar-dropdown-icon::before, .navbar-dropdown-icon::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+    transition: 0.2s ease;
+}
+
+.navbar-dropdown-icon::before {
+    width: 10px;
+    height: 2px;
+    top: 4px;
+    left: 0;
+}
+
+.navbar-dropdown-icon::after {
+    width: 2px;
+    height: 10px;
+    top: 0;
+    left: 4px;
+}
+
+/* Alterar icon de mais para menos quando aberto */
+details[open] .navbar-dropdown-icon::after {
+    transform: scaleY(0);
+}
+
+/* cor do fundo dos subnavs */
+/* .subnav-content {
+	background-color: var(--cor-secundaria);
+} */
+
+/* navstabs styles */
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(200px, 1fr));
+	grid-template-rows: auto 1fr;
+}
+
+.grid details{
+	/* Arrebenta tudo idk why? literally copy paste form moodle
+	display: grid;
+	grid-template-columns: subgrid;
+	grid-template-rows: subgrid;
+	grid-column: 1 / -1;
+	grid-row: 1 / span 2;
+	*/
+	border-bottom: 1px solid var(--cor-escuro);
+}
+
+.grid summary{
+	--tab-order: attr(data-tab-order type(<integer>));
+	grid-column: var(--tab-order) / span 1;
+	grid-row: 1;
+	display: grid;
+	padding: 1rem;
+	border-bottom: 1px solid var(--cor-escuro);
+	cursor: pointer;
+	z-index: 1;
+}
+.grid details[open] :is(summary){
+	font-weight: bold;
+	pointer-events: none;
+	border: 1px solid var(--cor-escuro);
+	border-top-left-radius: 8px;
+	border-top-right-radius: 8px;
+	border-bottom: none;
+}
+.grid details::details-content{
+	grid-column: 1 / -1;
+	grid-row: 2;
+	padding: 1rem;
+}
+.grid details:not([open])::details-content{
+	display: none;
+}
+
+/* pagination styles */
+.pagination {
+	display: flex;
+	justify-content: flex-start;
+	list-style: none; /* remove list bullets */
+	padding: 0px;
+}
+
+.pagination li a {
+	display: block; /* let links fill the list item */
+	padding: 8px 12px;
+	text-decoration: none;
+	border: 1px solid var(--cor-escuro);
+	color: var(--cor-escuro);
+	margin: 0;
+	border-radius: 8px; /* add rounded borders */
+}
+
+/* progress styles */
+
+/* spinners styles */
+
+.loader {
+	height: 100px;
+	width: 95px;
+	margin: 20px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.barra1, .barra2, .barra3, .barra4, .barra5 {
+	background-color: var(--cor-primaria);
+	height: 50px;
+	width: 15px;
+	animation: animacao 1s infinite;
+}
+
+@keyframes animacao {
+	0% {
+		transform: scaleY(1);
+	}
+	50% {
+		transform: scaleY(2);
+	}
+	100% {
+		transform: scaleY(1);
+	}
+}
+.barra2 {
+	animation-delay: 0.2s;
+}
+.barra3 {
+	animation-delay: 0.4s;
+}
+.barra4 {
+	animation-delay: 0.6s;
+}
+.barra5 {
+	animation-delay: 0.8s;
+}
+
+
+/* tables styles */
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+td, th {
+	border: 1px solid var(--cor-escuro);
+	padding: 8px;
+}
+
+tr:nth-child(even){background-color: var(--cor-claro);}
+
+tr:hover {background-color: var(--cor-sucesso);}
+
+th {
+	padding-top: 12px;
+	padding-bottom: 12px;
+	text-align: left;
+	background-color: var(--cor-informacao);
+	color: var(--cor-claro);
+}
+
+
+/* tooltip styles */
+
+.tooltip-stylesheet-div { /* only for stylesheet */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.tooltip {
+	position: relative;
+	display: inline-block;
+	cursor: pointer;
+	user-select: none;
+	border-radius: 50%;
+}
+
+.tooltip input.tooltip-toggle {
+	display: none; /* esconder checkbox */
+}
+
+.tooltip-button {
+	display: inline-block;
+	border-radius: 50%;
+}
+
+.user-image {
+	border: 3px solid transparent;
+}
+
+.user-image:hover {
+	border: 3px solid var(--cor-claro);
+}
+
+.tooltiptext {
+	cursor: default;
+	visibility: hidden;
+	min-width: 300px;
+	opacity: 0;
+	transition: opacity 0.2s;
+	background-color: var(--cor-secundaria);
+	color: var(--cor-claro);
+	border-radius: 10px;
+	padding: 10px;
+	position: absolute;
+	z-index: 1;
+	top: 115%;
+	left: -130%;
+	transform: translateX(-50%);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+	color: var(--cor-preto);
+}
+
+.tooltiptext h4, .tooltiptext h5, .tooltiptext p {
+	color: var(--cor-preto);
+}
+
+.tooltiptext::after {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	left: 88%;
+	margin-left: -5px;
+	border-width: 10px;
+	border-style: solid;
+	border-color: transparent transparent var(--cor-secundaria) transparent;
+}
+
+/* Mostrar tooltip quando checked */
+.tooltip-toggle:checked ~ .tooltiptext {
+	visibility: visible;
+	opacity: 1;
+}
+
+.tooltiptext a {
+	text-decoration: none;
+	color: var(--cor-escuro);;
+}
+
+.tooltip-link-div:hover{
+	background-color: var(--cor-primaria);
+	width: 100%;
+}
+
+.tooltip-link-div {
+	width: 100%;
+	padding: 2px;
+}
+
+.tooltiptext h5, .tooltiptext h4 {
+	text-align: right;
+	margin: 15px 0;
+}
+
+/* DARK MODE TOGGLE SWITCH STYLES */
+/* Esconder a checkbox */
+#darkmode-toggle {
+	position: absolute;
+	opacity: 0;
+}
+
+/* Label wrapper */
+label[for="darkmode-toggle"] {
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-weight: 600;
+	font-size: 0.9rem;
+}
+
+/* Track */
+label[for="darkmode-toggle"] .toggle-track {
+	width: 34px;
+	height: 18px;
+	background: var(--cor-claro);
+	border-radius: 999px;
+	position: relative;
+	display: inline-block;
+	transition: background .25s ease;
+	box-shadow: inset 0 1px 3px rgba(0,0,0,0.65);
+}
+
+/* Alavanca dentro do track */
+label[for="darkmode-toggle"] .toggle-track::after {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background: var(--cor-escuro);
+	border-radius: 50%;
+	position: absolute;
+	left: 2px;
+	top: 50%;
+	transform: translateY(-50%);
+	transition: transform .25s cubic-bezier(.2,.9,.3,1);
+	box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+/* Switch ligado */
+#darkmode-toggle:checked + label .toggle-track {
+	background: var(--cor-informacao);
+}
+
+#darkmode-toggle:checked + label .toggle-track::after {
+	transform: translate(16px, -50%);
+}
